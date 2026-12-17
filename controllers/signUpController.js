@@ -8,7 +8,6 @@ function getSignUp(req, res) {
     });
 }
 
-
 async function postSignUp(req, res, next) {
     const errors = validationResult(req);
 
