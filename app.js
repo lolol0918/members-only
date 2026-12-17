@@ -12,6 +12,7 @@ require("./config/passport");
 
 const signUpRouter = require("./routes/signUpRouter");
 const loginRouter = require("./routes/loginRouter");
+const membershipRouter = require("./routes/membershipRouter");
 
 app.use(express.urlencoded({ extended: true }));
 app.set("views", path.join(__dirname, "views"));
@@ -36,6 +37,7 @@ app.use(passport.session());
 
 app.use("/sign-up", signUpRouter);
 app.use("/login", loginRouter);
+app.use("/join-club", membershipRouter);
 
 app.get("/", (req, res) => {
     res.send("Members Only");
