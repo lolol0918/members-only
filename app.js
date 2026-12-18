@@ -4,6 +4,13 @@ const express = require("express");
 const app = express();
 const port = 3000;
 
+const { csrfSync } = require("csrf-sync");
+const {
+    generateToken,
+    csrfSynchronisedProtection
+} = csrfSync({
+    getTokenFromRequest: (req) => req.body._csrf
+});
 const session = require("express-session");
 const passport = require("passport");
 const sessionStore = require("./db/sessionStore");
@@ -14,6 +21,7 @@ const signUpRouter = require("./routes/signUpRouter");
 const loginRouter = require("./routes/loginRouter");
 const membershipRouter = require("./routes/membershipRouter");
 const createMessageRouter = require("./routes/createMessageRouter");
+const logoutRouter = require("./routes/logoutRouter");
 const getIndex = require("./controllers/indexController");
 
 app.use(express.urlencoded({ extended: true }));
@@ -37,8 +45,20 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
+app.use((req, res, next) => {
+    res.locals.currentUser = req.user;
+    next();
+});
+
+app.use((req, res, next) => {
+    res.locals.csrfToken = generateToken(req);
+    next();
+});
+
+app.use(csrfSynchronisedProtection);
 app.use("/sign-up", signUpRouter);
 app.use("/login", loginRouter);
+app.use("/log-out", logoutRouter);
 app.use("/join-club", membershipRouter);
 app.use("/create-message", createMessageRouter);
 

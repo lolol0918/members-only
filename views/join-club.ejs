@@ -8,6 +8,8 @@
 </head>
 
 <body>
+    <%- include('partials/navbar') %>
+
     <h1>Join the Club</h1>
 
     <p>Enter the secret passcode to become a member.</p>
@@ -23,6 +25,7 @@
         <% } %>
 
             <form action="/join-club" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                 <div>
                     <label for="clubPasscode">Secret Passcode</label>
                     <input type="password" id="clubPasscode" name="clubPasscode" required>
