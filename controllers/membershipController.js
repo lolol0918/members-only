@@ -1,38 +1,38 @@
 const pool = require("../db/pool");
-
+const isAuthenticated = require("../middleware/isAuthenticated");
 
 function getJoinClub(req, res) {
-    res.render("join-club", {
-        errors: []
-    });
+  res.render("join-club", {
+    errors: []
+  });
 }
 
 async function postJoinClub(req, res, next) {
-    const { clubPasscode } = req.body;
+  const { clubPasscode } = req.body;
 
-    // Check the passcode
-    if (clubPasscode !== process.env.CLUB_PASSCODE) {
-        return res.status(400).render("join-club", {
-            errors: [{ msg: "Incorrect passcode." }]
-        });
-    }
+  // Check the passcode
+  if (clubPasscode !== process.env.CLUB_PASSCODE) {
+    return res.status(400).render("join-club", {
+      errors: [{ msg: "Incorrect passcode." }]
+    });
+  }
 
-    try {
-        // Update the authenticated user's membership status
-        await pool.query(
-            `UPDATE users
+  try {
+    // Update the authenticated user's membership status
+    await pool.query(
+      `UPDATE users
              SET is_member = TRUE
              WHERE id = $1`,
-            [req.user.id]
-        );
+      [req.user.id]
+    );
 
-        return res.redirect("/");
-    } catch (err) {
-        return next(err);
-    }
+    return res.redirect("/");
+  } catch (err) {
+    return next(err);
+  }
 }
 
 module.exports = {
-    getJoinClub,
-    postJoinClub
+  getJoinClub,
+  postJoinClub
 };
