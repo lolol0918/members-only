@@ -1,56 +1,96 @@
-<!DOCTYPE html>
-<html lang="en">
+<% const token = typeof csrfToken !== "undefined" ? csrfToken : ""; %>
+<%
+    const errorList = typeof errors !== "undefined" && Array.isArray(errors) ? errors : [];
+    const submitted = typeof values !== "undefined" && values ? values : {};
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up</title>
-</head>
+    errorList.forEach((error) => {
+        if (error.param && submitted[error.param] === undefined && error.value !== undefined) {
+            submitted[error.param] = error.value;
+        }
+    });
 
+    const fieldValue = (name) => (
+        submitted[name] === undefined || submitted[name] === null
+            ? ""
+            : String(submitted[name])
+    );
+    const fieldError = (name) => {
+        const match = errorList.find((error) => error.param === name);
+        return match ? match.msg : "";
+    };
+    const isInvalid = (name) => fieldError(name) ? "true" : "false";
+%>
+
+<%- include('partials/head', { title: 'Sign up' }) %>
 <body>
-    <%- include('partials/navbar') %>
+    <%- include('partials/header') %>
 
-    <h1>Sign Up</h1>
+    <main class="container main auth-main" id="main-content" tabindex="-1">
+        <div class="auth-shell">
+            <section class="card auth-card" aria-labelledby="sign-up-title">
+                <header class="card-header">
+                    <h1 class="card-title" id="sign-up-title">Create your account</h1>
+                    <p class="card-description">Join the clubhouse to start sharing messages.</p>
+                </header>
 
-    <% if (errors) { %>
-        <ul>
-            <% errors.forEach(error=> { %>
-                <li>
-                    <%= error.msg %>
-                </li>
-                <% }) %>
-        </ul>
-        <% } %>
+                <%- include('partials/form-errors', { errors: errorList }) %>
 
-            <form action="/sign-up" method="POST">
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <div>
-                    <label for="first_name">First Name</label>
-                    <input type="text" id="first_name" name="first_name" maxlength="50" required>
-                </div>
+                <form action="/sign-up" method="POST" novalidate>
+                    <input type="hidden" name="_csrf" value="<%= token %>">
 
-                <div>
-                    <label for="last_name">Last Name</label>
-                    <input type="text" id="last_name" name="last_name" maxlength="50" required>
-                </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label class="label" for="first_name">First name</label>
+                            <input class="input" type="text" id="first_name" name="first_name" maxlength="50" autocomplete="given-name" value="<%= fieldValue('first_name') %>" aria-invalid="<%= isInvalid('first_name') %>" <% if (fieldError('first_name')) { %>aria-describedby="first_name-error"<% } %> required>
+                            <% if (fieldError('first_name')) { %>
+                                <p class="field-error" id="first_name-error"><%= fieldError('first_name') %></p>
+                            <% } %>
+                        </div>
 
-                <div>
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username" maxlength="255" required>
-                </div>
+                        <div class="form-field">
+                            <label class="label" for="last_name">Last name</label>
+                            <input class="input" type="text" id="last_name" name="last_name" maxlength="50" autocomplete="family-name" value="<%= fieldValue('last_name') %>" aria-invalid="<%= isInvalid('last_name') %>" <% if (fieldError('last_name')) { %>aria-describedby="last_name-error"<% } %> required>
+                            <% if (fieldError('last_name')) { %>
+                                <p class="field-error" id="last_name-error"><%= fieldError('last_name') %></p>
+                            <% } %>
+                        </div>
+                    </div>
 
-                <div>
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
-                </div>
+                    <div class="form-field">
+                        <label class="label" for="username">Username</label>
+                        <input class="input" type="text" id="username" name="username" maxlength="255" autocomplete="username" spellcheck="false" value="<%= fieldValue('username') %>" aria-invalid="<%= isInvalid('username') %>" <% if (fieldError('username')) { %>aria-describedby="username-error"<% } %> required>
+                        <% if (fieldError('username')) { %>
+                            <p class="field-error" id="username-error"><%= fieldError('username') %></p>
+                        <% } %>
+                    </div>
 
-                <div>
-                    <label for="confirmPassword">Confirm Password</label>
-                    <input type="password" id="confirmPassword" name="confirmPassword" required>
-                </div>
+                    <div class="form-field">
+                        <label class="label" for="password">Password</label>
+                        <input class="input" type="password" id="password" name="password" autocomplete="new-password" aria-invalid="<%= isInvalid('password') %>" <% if (fieldError('password')) { %>aria-describedby="password-error"<% } %> required>
+                        <% if (fieldError('password')) { %>
+                            <p class="field-error" id="password-error"><%= fieldError('password') %></p>
+                        <% } %>
+                    </div>
 
-                <button type="submit">Sign Up</button>
-            </form>
+                    <div class="form-field">
+                        <label class="label" for="confirmPassword">Confirm password</label>
+                        <input class="input" type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" aria-invalid="<%= isInvalid('confirmPassword') %>" <% if (fieldError('confirmPassword')) { %>aria-describedby="confirmPassword-error"<% } %> required>
+                        <% if (fieldError('confirmPassword')) { %>
+                            <p class="field-error" id="confirmPassword-error"><%= fieldError('confirmPassword') %></p>
+                        <% } %>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Create account</button>
+                    </div>
+                </form>
+
+                <p class="auth-footer">Already have an account? <a href="/login">Log in</a></p>
+            </section>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
 </body>
 
 </html>

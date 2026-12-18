@@ -1,37 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
+<% const token = typeof csrfToken !== "undefined" ? csrfToken : ""; %>
+<%
+    const errorList = typeof errors !== "undefined" && Array.isArray(errors) ? errors : [];
+    const successMessage = typeof success !== "undefined" && success
+        ? (typeof success === "string" ? success : success.msg || "")
+        : "";
+%>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Become Admin</title>
-</head>
-
+<%- include('partials/head', { title: 'Become admin' }) %>
 <body>
-    <%- include('partials/navbar') %>
+    <%- include('partials/header') %>
 
-    <h1>Become Admin</h1>
+    <main class="container main auth-main" id="main-content" tabindex="-1">
+        <div class="auth-shell">
+            <section class="card auth-card" aria-labelledby="become-admin-title">
+                <header class="card-header">
+                    <h1 class="card-title" id="become-admin-title">Become admin</h1>
+                    <p class="card-description">Enter the admin passcode to unlock admin controls.</p>
+                </header>
 
-    <p>Enter the admin passcode to grant yourself admin privileges.</p>
+                <% if (successMessage) { %>
+                    <div class="alert" role="status"><%= successMessage %></div>
+                <% } %>
+                <%- include('partials/form-errors', { errors: errorList }) %>
 
-    <% if (errors && errors.length > 0) { %>
-        <ul>
-            <% errors.forEach((error) => { %>
-                <li><%= error.msg %></li>
-            <% }) %>
-        </ul>
-    <% } %>
+                <form action="/become-admin" method="POST">
+                    <input type="hidden" name="_csrf" value="<%= token %>">
 
-    <form action="/become-admin" method="POST">
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <div>
-            <label for="adminPasscode">Admin Passcode</label>
-            <input type="password" id="adminPasscode" name="adminPasscode" required>
+                    <div class="form-field">
+                        <label class="label" for="adminPasscode">Admin passcode</label>
+                        <input class="input" type="password" id="adminPasscode" name="adminPasscode" autocomplete="off" required>
+                        <p class="form-hint">Admins can delete messages from the feed.</p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Become admin</button>
+                    </div>
+                </form>
+
+                <p class="auth-footer"><a href="/">Back to messages</a></p>
+            </section>
         </div>
-        <button type="submit">Become Admin</button>
-    </form>
+    </main>
 
-    <p><a href="/">Back to home</a></p>
+    <%- include('partials/footer') %>
 </body>
 
 </html>

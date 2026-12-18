@@ -1,43 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
+<% const token = typeof csrfToken !== "undefined" ? csrfToken : ""; %>
+<%
+    const errorList = typeof errors !== "undefined" && Array.isArray(errors) ? errors : [];
+    const submitted = typeof values !== "undefined" && values ? values : {};
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create a Message</title>
-</head>
+    errorList.forEach((error) => {
+        if (error.param && submitted[error.param] === undefined && error.value !== undefined) {
+            submitted[error.param] = error.value;
+        }
+    });
 
+    const fieldValue = (name) => (
+        submitted[name] === undefined || submitted[name] === null
+            ? ""
+            : String(submitted[name])
+    );
+%>
+
+<%- include('partials/head', { title: 'New message' }) %>
 <body>
-    <%- include('partials/navbar') %>
+    <%- include('partials/header') %>
 
-    <h1>Create a New Message</h1>
+    <main class="container main auth-main" id="main-content" tabindex="-1">
+        <div class="auth-shell">
+            <section class="card auth-card" aria-labelledby="create-message-title">
+                <header class="card-header">
+                    <h1 class="card-title" id="create-message-title">New message</h1>
+                    <p class="card-description">Share something with everyone in the clubhouse.</p>
+                </header>
 
-    <% if (errors && errors.length> 0) { %>
-        <ul>
-            <% errors.forEach((error)=> { %>
-                <li>
-                    <%= error.msg %>
-                </li>
-                <% }) %>
-        </ul>
-        <% } %>
+                <%- include('partials/form-errors', { errors: errorList }) %>
 
-            <form method="POST">
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <div>
-                    <label for="title">Title</label>
-                    <input type="text" id="title" name="title" maxlength="255" required>
-                </div>
+                <form method="POST">
+                    <input type="hidden" name="_csrf" value="<%= token %>">
 
-                <div>
-                    <label for="body">Message</label>
-                    <textarea id="body" name="body" rows="6" required></textarea>
-                </div>
+                    <div class="form-field">
+                        <label class="label" for="title">Title</label>
+                        <input class="input" type="text" id="title" name="title" maxlength="255" value="<%= fieldValue('title') %>" required>
+                    </div>
 
-                <button type="submit">Post Message</button>
-            </form>
+                    <div class="form-field">
+                        <label class="label" for="body">Message</label>
+                        <textarea class="input" id="body" name="body" rows="6" required><%= fieldValue('body') %></textarea>
+                    </div>
 
-            <p><a href="/">Back to home</a></p>
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Post message</button>
+                    </div>
+                </form>
+
+                <p class="auth-footer"><a href="/">Back to messages</a></p>
+            </section>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
 </body>
 
 </html>

@@ -1,40 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
+<% const token = typeof csrfToken !== "undefined" ? csrfToken : ""; %>
+<%
+    const errorList = typeof errors !== "undefined" && Array.isArray(errors) ? errors : [];
+    const successMessage = typeof success !== "undefined" && success
+        ? (typeof success === "string" ? success : success.msg || "")
+        : "";
+%>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Join the Club</title>
-</head>
-
+<%- include('partials/head', { title: 'Join the club' }) %>
 <body>
-    <%- include('partials/navbar') %>
+    <%- include('partials/header') %>
 
-    <h1>Join the Club</h1>
+    <main class="container main auth-main" id="main-content" tabindex="-1">
+        <div class="auth-shell">
+            <section class="card auth-card" aria-labelledby="join-club-title">
+                <header class="card-header">
+                    <h1 class="card-title" id="join-club-title">Join the club</h1>
+                    <p class="card-description">Enter the secret passcode to see who wrote each message.</p>
+                </header>
 
-    <p>Enter the secret passcode to become a member.</p>
+                <% if (successMessage) { %>
+                    <div class="alert" role="status"><%= successMessage %></div>
+                <% } %>
+                <%- include('partials/form-errors', { errors: errorList }) %>
 
-    <% if (errors && errors.length> 0) { %>
-        <ul>
-            <% errors.forEach(error=> { %>
-                <li>
-                    <%= error.msg %>
-                </li>
-                <% }) %>
-        </ul>
-        <% } %>
+                <form action="/join-club" method="POST">
+                    <input type="hidden" name="_csrf" value="<%= token %>">
 
-            <form action="/join-club" method="POST">
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <div>
-                    <label for="clubPasscode">Secret Passcode</label>
-                    <input type="password" id="clubPasscode" name="clubPasscode" required>
-                </div>
+                    <div class="form-field">
+                        <label class="label" for="clubPasscode">Secret passcode</label>
+                        <input class="input" type="password" id="clubPasscode" name="clubPasscode" autocomplete="off" required>
+                        <p class="form-hint">Members can see author names and post timestamps.</p>
+                    </div>
 
-                <button type="submit">Join Club</button>
-            </form>
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Join the club</button>
+                    </div>
+                </form>
 
-            <p><a href="/">Back to home</a></p>
+                <p class="auth-footer"><a href="/">Back to messages</a></p>
+            </section>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
 </body>
 
 </html>

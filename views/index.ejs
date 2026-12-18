@@ -1,57 +1,98 @@
-<!DOCTYPE html>
-<html lang="en">
+<%
+    const user = typeof currentUser !== "undefined" ? currentUser : null;
+    const token = typeof csrfToken !== "undefined" ? csrfToken : "";
+    const errorList = typeof errors !== "undefined" && Array.isArray(errors) ? errors : [];
+    const formatDate = (value) => {
+        if (!value) return "";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        return new Intl.DateTimeFormat("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit"
+        }).format(date);
+    };
+%>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Members Only</title>
-</head>
-
+<%- include('partials/head', { title: 'Messages' }) %>
 <body>
-    <%- include('partials/navbar') %>
+    <%- include('partials/header') %>
 
-        <h1>Members Only</h1>
+    <main class="container main" id="main-content" tabindex="-1">
+        <%- include('partials/form-errors', { errors: errorList }) %>
 
-        <% if (typeof errors !=="undefined" && errors && errors.length> 0) { %>
-            <ul>
-                <% errors.forEach((error)=> { %>
-                    <li>
-                        <%= error.msg %>
-                    </li>
-                    <% }) %>
-            </ul>
-            <% } %>
+        <section class="page-heading">
+            <h1 class="page-title">Clubhouse</h1>
+            <p class="page-subtitle">Read messages from the community. Member names stay hidden from non-members.</p>
+        </section>
 
-                <h2>Messages</h2>
+        <section aria-labelledby="messages-heading">
+            <h2 class="section-title" id="messages-heading">Messages</h2>
 
-                <% if (!messages || messages.length===0) { %>
-                    <p>No messages yet.</p>
-                    <% } else { %>
-                        <% messages.forEach((message)=> { %>
-                            <article>
-                                <h2>
-                                    <%= message.title %>
-                                </h2>
-                                <p>
-                                    <%= message.body %>
-                                </p>
+            <% if (!messages || messages.length === 0) { %>
+                <div class="card empty-card">
+                    <p class="empty-title">No messages yet</p>
+                    <p class="empty-copy">Be the first to share something with the club.</p>
+                </div>
+            <% } else { %>
+                <div class="message-grid">
+                    <% messages.forEach((message) => { %>
+                        <%
+                            const authorName = message.full_name
+                                || [message.first_name, message.last_name].filter(Boolean).join(" ").trim()
+                                || message.username
+                                || "Member";
+                            const canSeeAuthor = user && (user.is_member || user.is_admin);
+                            const postedAt = formatDate(message.created_at);
+                        %>
 
-                                <% if (currentUser && currentUser.is_member) { %>
-                                    <p>Posted by: <%= message.username %>
-                                    </p>
-                                    <p>Posted at: <%= new Date(message.created_at).toLocaleString() %>
-                                    </p>
-                                    <% } %>
-                                        <% if (currentUser && currentUser.is_admin) { %>
-                                            <form action="/messages/<%= message.id %>?_method=DELETE" method="POST">
-                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                                                <button type="submit">Delete</button>
-                                            </form>
+                        <article class="card message-card">
+                            <h3 class="message-title"><%= message.title %></h3>
+                            <p class="message-body"><%= message.body %></p>
+
+                            <div class="separator" role="presentation"></div>
+
+                            <footer class="message-footer">
+                                <% if (canSeeAuthor) { %>
+                                    <div class="message-meta">
+                                        <span class="author-line">
+                                            <span class="author-name"><%= authorName %></span>
+                                            <span class="badge badge-secondary">Member</span>
+                                        </span>
+                                        <% if (postedAt) { %>
+                                            <time datetime="<%= message.created_at %>"><%= postedAt %></time>
                                         <% } %>
-                            </article>
-                            <hr>
-                            <% }) %>
+                                    </div>
+                                <% } else { %>
+                                    <div class="message-meta">
+                                        <span class="anonymous-line">
+                                            <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                                            </svg>
+                                            <em>Anonymous</em>
+                                        </span>
+                                        <span class="muted-hint">Join the club to see who wrote this</span>
+                                    </div>
                                 <% } %>
+
+                                <% if (user && user.is_admin) { %>
+                                    <form class="delete-form" action="/messages/<%= message.id %>?_method=DELETE" method="POST">
+                                        <input type="hidden" name="_csrf" value="<%= token %>">
+                                        <button class="btn btn-destructive" type="submit">Delete</button>
+                                    </form>
+                                <% } %>
+                            </footer>
+                        </article>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
 </body>
 
 </html>

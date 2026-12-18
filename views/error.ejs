@@ -1,0 +1,17 @@
+<%- include('partials/head', { title: '404' }) %>
+<body>
+    <%- include('partials/header') %>
+
+    <main class="container main" id="main-content" tabindex="-1">
+        <section class="error-page" aria-labelledby="error-title">
+            <p class="error-code" aria-hidden="true">404</p>
+            <h1 class="error-title" id="error-title">Page not found</h1>
+            <p class="error-copy">We couldn't find the page you're looking for.</p>
+            <a class="btn" href="/">Back home</a>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+
+</html>

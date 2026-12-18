@@ -1,43 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
+<% const token = typeof csrfToken !== "undefined" ? csrfToken : ""; %>
+<%
+    const errorList = typeof errors !== "undefined" && Array.isArray(errors) ? errors : [];
+    const submitted = typeof values !== "undefined" && values ? values : {};
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log In</title>
-</head>
+    errorList.forEach((error) => {
+        if (error.param && submitted[error.param] === undefined && error.value !== undefined) {
+            submitted[error.param] = error.value;
+        }
+    });
 
+    const fieldValue = (name) => (
+        submitted[name] === undefined || submitted[name] === null
+            ? ""
+            : String(submitted[name])
+    );
+    const fieldError = (name) => {
+        const match = errorList.find((error) => error.param === name);
+        return match ? match.msg : "";
+    };
+    const isInvalid = (name) => fieldError(name) ? "true" : "false";
+%>
+
+<%- include('partials/head', { title: 'Log in' }) %>
 <body>
-    <%- include('partials/navbar') %>
+    <%- include('partials/header') %>
 
-    <h1>Log In</h1>
+    <main class="container main auth-main" id="main-content" tabindex="-1">
+        <div class="auth-shell">
+            <section class="card auth-card" aria-labelledby="login-title">
+                <header class="card-header">
+                    <h1 class="card-title" id="login-title">Welcome back</h1>
+                    <p class="card-description">Log in with your clubhouse username and password.</p>
+                </header>
 
-    <% if (errors && errors.length> 0) { %>
-        <ul>
-            <% errors.forEach(error=> { %>
-                <li>
-                    <%= error.msg %>
-                </li>
-                <% }) %>
-        </ul>
-        <% } %>
+                <%- include('partials/form-errors', { errors: errorList }) %>
 
-            <form action="/login" method="POST">
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <div>
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username" maxlength="50" required>
-                </div>
+                <form action="/login" method="POST" novalidate>
+                    <input type="hidden" name="_csrf" value="<%= token %>">
 
-                <div>
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
-                </div>
+                    <div class="form-field">
+                        <label class="label" for="username">Username</label>
+                        <input class="input" type="text" id="username" name="username" maxlength="50" autocomplete="username" spellcheck="false" value="<%= fieldValue('username') %>" aria-invalid="<%= isInvalid('username') %>" <% if (fieldError('username')) { %>aria-describedby="username-error"<% } %> required>
+                        <% if (fieldError('username')) { %>
+                            <p class="field-error" id="username-error"><%= fieldError('username') %></p>
+                        <% } %>
+                    </div>
 
-                <button type="submit">Log In</button>
-            </form>
+                    <div class="form-field">
+                        <label class="label" for="password">Password</label>
+                        <input class="input" type="password" id="password" name="password" autocomplete="current-password" aria-invalid="<%= isInvalid('password') %>" <% if (fieldError('password')) { %>aria-describedby="password-error"<% } %> required>
+                        <% if (fieldError('password')) { %>
+                            <p class="field-error" id="password-error"><%= fieldError('password') %></p>
+                        <% } %>
+                    </div>
 
-            <p>Don't have an account? <a href="/sign-up">Sign up</a></p>
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Log in</button>
+                    </div>
+                </form>
+
+                <p class="auth-footer">Don't have an account? <a href="/sign-up">Sign up</a></p>
+            </section>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
 </body>
 
 </html>
