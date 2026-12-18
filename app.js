@@ -13,6 +13,7 @@ require("./config/passport");
 const signUpRouter = require("./routes/signUpRouter");
 const loginRouter = require("./routes/loginRouter");
 const membershipRouter = require("./routes/membershipRouter");
+const createMessageRouter = require("./routes/createMessageRouter");
 const getIndex = require("./controllers/indexController");
 
 app.use(express.urlencoded({ extended: true }));
@@ -39,6 +40,7 @@ app.use(passport.session());
 app.use("/sign-up", signUpRouter);
 app.use("/login", loginRouter);
 app.use("/join-club", membershipRouter);
+app.use("/create-message", createMessageRouter);
 
 app.get("/", getIndex);
 

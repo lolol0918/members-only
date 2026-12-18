@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Message</title>
+</head>
+
+<body>
+    <h1>Create a New Message</h1>
+
+    <% if (errors && errors.length> 0) { %>
+        <ul>
+            <% errors.forEach((error)=> { %>
+                <li>
+                    <%= error.msg %>
+                </li>
+                <% }) %>
+        </ul>
+        <% } %>
+
+            <form method="POST">
+                <div>
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" maxlength="255" required>
+                </div>
+
+                <div>
+                    <label for="body">Message</label>
+                    <textarea id="body" name="body" rows="6" required></textarea>
+                </div>
+
+                <button type="submit">Post Message</button>
+            </form>
+
+            <p><a href="/">Back to home</a></p>
+</body>
+
+</html>
