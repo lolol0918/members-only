@@ -32,3 +32,7 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/   
+
+# AI agent skills
+.agents/
+skills-lock.json
