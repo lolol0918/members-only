@@ -2,7 +2,6 @@ require("dotenv").config();
 const path = require("node:path");
 const express = require("express");
 const app = express();
-const port = 3000;
 
 const { csrfSync } = require("csrf-sync");
 const {
@@ -71,6 +70,8 @@ app.use("/messages", deleteMessageRouter);
 
 app.get("/", getIndex);
 
-app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`);
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Listening on ${PORT}`);
 });
