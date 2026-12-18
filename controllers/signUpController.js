@@ -27,13 +27,22 @@ async function postSignUp(req, res, next) {
     try {
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        await pool.query(
+        const { rows } = await pool.query(
             `INSERT INTO users (first_name, last_name, username, password_hash)
-             VALUES ($1, $2, $3, $4)`,
+             VALUES ($1, $2, $3, $4)
+             RETURNING id, first_name, last_name, username, is_member, is_admin`,
             [first_name, last_name, username, hashedPassword]
         );
 
-        return res.redirect("/");
+        const user = rows[0];
+
+        req.logIn(user, (err) => {
+            if (err) {
+                return next(err);
+            }
+
+            return res.redirect("/");
+        });
     } catch (error) {
         if (error.code === "23505") {
             return res.status(400).render("sign-up", {
