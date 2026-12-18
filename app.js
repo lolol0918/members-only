@@ -3,6 +3,8 @@ const path = require("node:path");
 const express = require("express");
 const app = express();
 
+app.set("trust proxy", 1);
+
 const { csrfSync } = require("csrf-sync");
 const {
     generateToken,
@@ -59,7 +61,12 @@ app.use((req, res, next) => {
     next();
 });
 
+app.get("/health", (req, res) => {
+    res.status(200).send("OK");
+});
+
 app.use(csrfSynchronisedProtection);
+
 app.use("/sign-up", signUpRouter);
 app.use("/login", loginRouter);
 app.use("/log-out", logoutRouter);
