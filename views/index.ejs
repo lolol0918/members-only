@@ -10,40 +10,48 @@
 <body>
     <%- include('partials/navbar') %>
 
-    <h1>Members Only</h1>
+        <h1>Members Only</h1>
 
-    <% if (typeof errors !== "undefined" && errors && errors.length > 0) { %>
-        <ul>
-            <% errors.forEach((error) => { %>
-                <li><%= error.msg %></li>
-            <% }) %>
-        </ul>
-    <% } %>
+        <% if (typeof errors !=="undefined" && errors && errors.length> 0) { %>
+            <ul>
+                <% errors.forEach((error)=> { %>
+                    <li>
+                        <%= error.msg %>
+                    </li>
+                    <% }) %>
+            </ul>
+            <% } %>
 
-    <h2>Messages</h2>
+                <h2>Messages</h2>
 
-    <% if (!messages || messages.length === 0) { %>
-        <p>No messages yet.</p>
-    <% } else { %>
-        <ul>
-            <% messages.forEach((message) => { %>
-                <li>
-                    <h3><%= message.title %></h3>
-                    <p><%= message.body %></p>
-                    <p>
-                        <% if (message.username) { %>
-                            Posted by <strong><%= message.username %></strong>
-                        <% } else { %>
-                            Posted by <strong>Anonymous</strong>
-                        <% } %>
-                        <% if (message.created_at) { %>
-                            on <%= new Date(message.created_at).toLocaleString() %>
-                        <% } %>
-                    </p>
-                </li>
-            <% }) %>
-        </ul>
-    <% } %>
+                <% if (!messages || messages.length===0) { %>
+                    <p>No messages yet.</p>
+                    <% } else { %>
+                        <% messages.forEach((message)=> { %>
+                            <article>
+                                <h2>
+                                    <%= message.title %>
+                                </h2>
+                                <p>
+                                    <%= message.body %>
+                                </p>
+
+                                <% if (currentUser && currentUser.is_member) { %>
+                                    <p>Posted by: <%= message.username %>
+                                    </p>
+                                    <p>Posted at: <%= new Date(message.created_at).toLocaleString() %>
+                                    </p>
+                                    <% } %>
+                                        <% if (currentUser && currentUser.is_admin) { %>
+                                            <form action="/messages/<%= message.id %>?_method=DELETE" method="POST">
+                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                <button type="submit">Delete</button>
+                                            </form>
+                                        <% } %>
+                            </article>
+                            <hr>
+                            <% }) %>
+                                <% } %>
 </body>
 
 </html>

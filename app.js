@@ -11,6 +11,8 @@ const {
 } = csrfSync({
     getTokenFromRequest: (req) => req.body._csrf
 });
+
+const methodOverride = require("method-override");
 const session = require("express-session");
 const passport = require("passport");
 const sessionStore = require("./db/sessionStore");
@@ -22,9 +24,11 @@ const loginRouter = require("./routes/loginRouter");
 const membershipRouter = require("./routes/membershipRouter");
 const createMessageRouter = require("./routes/createMessageRouter");
 const logoutRouter = require("./routes/logoutRouter");
+const deleteMessageRouter = require("./routes/deleteMessageRouter");
 const getIndex = require("./controllers/indexController");
 
 app.use(express.urlencoded({ extended: true }));
+app.use(methodOverride("_method"));
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.use(express.static("public"));
@@ -61,6 +65,7 @@ app.use("/login", loginRouter);
 app.use("/log-out", logoutRouter);
 app.use("/join-club", membershipRouter);
 app.use("/create-message", createMessageRouter);
+app.use("/messages", deleteMessageRouter);
 
 app.get("/", getIndex);
 
