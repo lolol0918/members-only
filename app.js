@@ -24,6 +24,7 @@ const loginRouter = require("./routes/loginRouter");
 const membershipRouter = require("./routes/membershipRouter");
 const createMessageRouter = require("./routes/createMessageRouter");
 const logoutRouter = require("./routes/logoutRouter");
+const adminRouter = require("./routes/adminRouter");
 const deleteMessageRouter = require("./routes/deleteMessageRouter");
 const getIndex = require("./controllers/indexController");
 
@@ -65,6 +66,7 @@ app.use("/login", loginRouter);
 app.use("/log-out", logoutRouter);
 app.use("/join-club", membershipRouter);
 app.use("/create-message", createMessageRouter);
+app.use("/become-admin", adminRouter);
 app.use("/messages", deleteMessageRouter);
 
 app.get("/", getIndex);

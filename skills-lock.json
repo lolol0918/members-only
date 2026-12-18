@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "accessibility-inclusive-design": {
+      "commit": "2841c079dd8a9c634882227194dc42e25227710d",
+      "computedHash": "83b4897fc99ce6cfa95831f4f44c810afa631beeffdbdd1877b9b7b565e1eb38",
+      "skillPath": "accessibility-inclusive-design/SKILL.md",
+      "source": "hueyexe/frontend-agent-skills",
+      "sourceType": "github"
+    },
+    "design-systems-frontend-architecture": {
+      "commit": "2841c079dd8a9c634882227194dc42e25227710d",
+      "computedHash": "89346110db25c85067e3ff5b542da1d251c853c20d1f3d288a89e53412e03709",
+      "skillPath": "design-systems-frontend-architecture/SKILL.md",
+      "source": "hueyexe/frontend-agent-skills",
+      "sourceType": "github"
+    },
+    "forms-inputs-checkout": {
+      "commit": "2841c079dd8a9c634882227194dc42e25227710d",
+      "computedHash": "f65afe1c5c379a12caf6836d96d87baa99fb0cf517cb667de606b9381e9cf145",
+      "skillPath": "forms-inputs-checkout/SKILL.md",
+      "source": "hueyexe/frontend-agent-skills",
+      "sourceType": "github"
+    },
+    "information-architecture-navigation": {
+      "commit": "2841c079dd8a9c634882227194dc42e25227710d",
+      "computedHash": "2964fe328bb41acd57258e4eb1083e7d2ccf6f44e3209e46738f12d10acf3f8c",
+      "skillPath": "information-architecture-navigation/SKILL.md",
+      "source": "hueyexe/frontend-agent-skills",
+      "sourceType": "github"
+    },
+    "interaction-patterns-components": {
+      "commit": "2841c079dd8a9c634882227194dc42e25227710d",
+      "computedHash": "ae358ed6cecccf4c41fa66d5a3391175353eb62905f8f7d934ca5d85836eed50",
+      "skillPath": "interaction-patterns-components/SKILL.md",
+      "source": "hueyexe/frontend-agent-skills",
+      "sourceType": "github"
+    },
+    "ui-visual-composition": {
+      "commit": "2841c079dd8a9c634882227194dc42e25227710d",
+      "computedHash": "27259da5eaebd2782e07d25c187cebd7d5dd9ef07232727e27a3b59a489e6f49",
+      "skillPath": "ui-visual-composition/SKILL.md",
+      "source": "hueyexe/frontend-agent-skills",
+      "sourceType": "github"
+    },
+    "ux-research-discovery-testing": {
+      "commit": "2841c079dd8a9c634882227194dc42e25227710d",
+      "computedHash": "410409f5b737b0616b5b01e78248e02d0f4dee28824b61447b82664ea81ef49e",
+      "skillPath": "ux-research-discovery-testing/SKILL.md",
+      "source": "hueyexe/frontend-agent-skills",
+      "sourceType": "github"
+    },
+    "ux-usability-foundations": {
+      "commit": "2841c079dd8a9c634882227194dc42e25227710d",
+      "computedHash": "909629b75e9f3e95c4c99c8bf7c4783be797cae64afbd4db1d095c05e67bd8b8",
+      "skillPath": "ux-usability-foundations/SKILL.md",
+      "source": "hueyexe/frontend-agent-skills",
+      "sourceType": "github"
+    },
+    "ux-writing-content-design": {
+      "commit": "2841c079dd8a9c634882227194dc42e25227710d",
+      "computedHash": "bbd3e3f5497559be89749da50f130be350900d5346d8c4ead2acf7c5166797c8",
+      "skillPath": "ux-writing-content-design/SKILL.md",
+      "source": "hueyexe/frontend-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

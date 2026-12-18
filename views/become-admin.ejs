@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become Admin</title>
+</head>
+
+<body>
+    <%- include('partials/navbar') %>
+
+    <h1>Become Admin</h1>
+
+    <p>Enter the admin passcode to grant yourself admin privileges.</p>
+
+    <% if (errors && errors.length > 0) { %>
+        <ul>
+            <% errors.forEach((error) => { %>
+                <li><%= error.msg %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <form action="/become-admin" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div>
+            <label for="adminPasscode">Admin Passcode</label>
+            <input type="password" id="adminPasscode" name="adminPasscode" required>
+        </div>
+        <button type="submit">Become Admin</button>
+    </form>
+
+    <p><a href="/">Back to home</a></p>
+</body>
+
+</html>
