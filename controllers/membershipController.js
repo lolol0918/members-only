@@ -1,5 +1,4 @@
 const pool = require("../db/pool");
-const isAuthenticated = require("../middleware/isAuthenticated");
 
 function getJoinClub(req, res) {
   res.render("join-club", {

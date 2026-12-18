@@ -13,6 +13,7 @@ require("./config/passport");
 const signUpRouter = require("./routes/signUpRouter");
 const loginRouter = require("./routes/loginRouter");
 const membershipRouter = require("./routes/membershipRouter");
+const getIndex = require("./controllers/indexController");
 
 app.use(express.urlencoded({ extended: true }));
 app.set("views", path.join(__dirname, "views"));
@@ -39,9 +40,7 @@ app.use("/sign-up", signUpRouter);
 app.use("/login", loginRouter);
 app.use("/join-club", membershipRouter);
 
-app.get("/", (req, res) => {
-    res.send("Members Only");
-});
+app.get("/", getIndex);
 
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
